@@ -21,8 +21,9 @@ All notable changes to this project will be documented in this file.
   can hold the `additionalProperties` a transform adds.
 - A transform on a parsed document now works as it does for flat records:
   a changed tag or attributes apply to the text inside the element, a
-  changed `content` replaces that text, and changed `raw` markup is read
-  once without being transformed again.
+  changed `content` replaces that text, and changed `raw` markup replaces the
+  element. The replacement's root element is not transformed again; its
+  child elements are.
 - Block paths skip comments when numbering an element's children, as
   flat-record paths do, so a block after a comment inside an element has a
   lower index than before.

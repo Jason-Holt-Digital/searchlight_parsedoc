@@ -110,7 +110,7 @@ void _visitNode(
         ParsedBlock(
           tag: parent.tag,
           text: normalized,
-          path: path.substring(0, path.lastIndexOf('.')),
+          path: path,
           attributes: parent.properties,
         ),
         blocks,
@@ -124,7 +124,10 @@ void _visitNode(
         _visitNode(
           child,
           parent: transformed,
-          path: '$path.${transformed.tag}[$index]',
+          // Text takes its element's path; it is not a numbered step.
+          path: child is _VisitedText
+              ? path
+              : '$path.${transformed.tag}[$index]',
           blocks: blocks,
           options: options,
           context: context,
