@@ -186,7 +186,9 @@ Future<List<String>> populateSection(Searchlight db) {
 `NodeContent Function(NodeContent node, PopulateFnContext context)`, where
 `PopulateFnContext` is `Map<String, Object?>`. It runs top-down on every HTML
 element, receiving a shallow copy of `PopulateOptions.context` per top-level
-node so `options.context` is never mutated.
+node: adding or replacing keys does not change `options.context`, but nested
+values such as lists and maps are shared, so mutating them affects later
+nodes.
 
 `NodeContent` fields (all supported in `copyWith`):
 
