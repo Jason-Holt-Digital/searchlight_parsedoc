@@ -1,10 +1,10 @@
 name: searchlight_parsedoc
 description: HTML and Markdown population helpers for Searchlight with VM file support.
-version: 0.2.3
-homepage: https://github.com/kingdomseed/searchlight_parsedoc
-repository: https://github.com/kingdomseed/searchlight_parsedoc
-issue_tracker: https://github.com/kingdomseed/searchlight_parsedoc/issues
-documentation: https://github.com/kingdomseed/searchlight_parsedoc#readme
+version: 0.3.0
+homepage: https://github.com/Jason-Holt-Digital/searchlight_parsedoc
+repository: https://github.com/Jason-Holt-Digital/searchlight_parsedoc
+issue_tracker: https://github.com/Jason-Holt-Digital/searchlight_parsedoc/issues
+documentation: https://github.com/Jason-Holt-Digital/searchlight_parsedoc#readme
 topics:
   - search
   - html
@@ -20,7 +20,7 @@ dependencies:
   glob: ^2.1.3
   html: ^0.15.6
   markdown: ^7.3.0
-  searchlight: ^0.2.3
+  searchlight: ^0.3.0
 
 dev_dependencies:
   lints: ^6.0.0

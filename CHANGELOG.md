@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - Unreleased
+
+### Changed
+
+- **Breaking:** requires `searchlight` `^0.3.0`. Searchlight 0.3.0 removes
+  `search(term:)`, changes how text is tokenized, and cannot restore
+  indexes saved by 0.2.x, so rebuild indexes populated with this package
+  after upgrading. The parsing and population APIs are unchanged.
+- The README and example app search with `query: Query.parse(...)`.
+- The package URLs point to `github.com/Jason-Holt-Digital/searchlight_parsedoc`.
+
 ## [0.2.3] - 2026-04-04
 
 ### Changed

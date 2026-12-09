@@ -3,7 +3,7 @@
 [![Pub Version](https://img.shields.io/pub/v/searchlight_parsedoc)](https://pub.dev/packages/searchlight_parsedoc)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kingdomseed/searchlight_parsedoc)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Repository](https://img.shields.io/badge/repository-kingdomseed%2Fsearchlight__parsedoc-24292f)](https://github.com/kingdomseed/searchlight_parsedoc)
+[![Repository](https://img.shields.io/badge/repository-Jason--Holt--Digital%2Fsearchlight__parsedoc-24292f)](https://github.com/Jason-Holt-Digital/searchlight_parsedoc)
 [![Publisher](https://img.shields.io/badge/publisher-jasonholtdigital.com-2b7cff)](https://pub.dev/publishers/jasonholtdigital.com)
 
 Searchlight Parsedoc is a pure Dart HTML and Markdown helper package for the
@@ -104,7 +104,7 @@ Future<void> main() async {
   );
 
   final result = db.search(
-    term: 'ember',
+    query: Query.parse('ember'),
     properties: const ['content'],
   );
 

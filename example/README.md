@@ -14,7 +14,7 @@ Dependency split:
 - ingestion happens through local `searchlight_parsedoc` from a path dependency
 - indexing and querying happen through Searchlight
 - package users can find the core engine repo at
-  <https://github.com/kingdomseed/searchlight>
+  <https://github.com/Jason-Holt-Digital/searchlight>
 - a user can point the app at a folder of `.md` and `.html` files
 - the app uses `populate(...)` to build the Searchlight database
 - the app uses `parseFile(...)` to derive the records shown in the UI
