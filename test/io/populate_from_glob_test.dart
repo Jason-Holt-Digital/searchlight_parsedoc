@@ -59,5 +59,24 @@ void main() {
         expect(markdownPath, startsWith('${markdownFile.path}/root['));
       },
     );
+
+    for (final name in ['page.htm', 'notes.markdown']) {
+      test('throws an ArgumentError for $name', () async {
+        tempDir = await Directory.systemTemp.createTemp('parsedoc_glob_test');
+        File('${tempDir!.path}/$name').writeAsStringSync('<p>Text</p>');
+        db = Searchlight.create(
+          schema: Schema({
+            'type': const TypedField(SchemaType.string),
+            'content': const TypedField(SchemaType.string),
+            'path': const TypedField(SchemaType.string),
+          }),
+        );
+
+        await expectLater(
+          populateFromGlob(db!, '${tempDir!.path}/*'),
+          throwsArgumentError,
+        );
+      });
+    }
   });
 }

@@ -16,8 +16,9 @@ import '../api/populate_options.dart';
 /// file; the other [options] apply as given.
 ///
 /// Throws an [ArgumentError] when a matching file's extension is not
-/// `.html` or `.md` (`.htm` and `.markdown` included), and a
-/// [FileSystemException] when the pattern matches a directory.
+/// `.html` or `.md`, including `.htm` and `.markdown`, which
+/// `parseLocalFile` accepts. Throws a [FileSystemException] when the
+/// pattern matches a directory.
 ///
 /// ```dart
 /// await populateFromGlob(db, 'content/**.{md,html}');
