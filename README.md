@@ -18,10 +18,11 @@ parsers to build a `ParsedDocument` and map it into your own schema.
 | Populate a `Searchlight` database from a folder of files | `populateFromGlob` | `.html` and `.md` files only |
 | Extract a typed `ParsedDocument` (`title`, `plainText`, `bodyText`, `blocks`) or map into a custom schema | `parseMarkdownString`, `parseHtmlString`, `parseLocalFile`, `SearchlightDocumentRecordMapper`, `SearchlightBlockRecordMapper` | `String`, or `.md`, `.markdown`, `.html`, `.htm` via `parseLocalFile` |
 
-**Platform support:** Dart VM and native Flutter targets only (mobile, desktop,
-CLI, server). The single package entrypoint exports `dart:io` file helpers
-(`populateFromGlob`, `parseLocalFile`, `parseMarkdownFile`, `parseHtmlFile`),
-so it does not compile for the web (`dart2js` / `dart2wasm`).
+**Platform support:** `package:searchlight_parsedoc/searchlight_parsedoc.dart`
+works on every Dart platform, including the web. The file helpers
+(`populateFromGlob`, `parseLocalFile`, `parseMarkdownFile`, `parseHtmlFile`)
+and `UnsupportedParsedocFileTypeError` need `dart:io` and live in
+`package:searchlight_parsedoc/io.dart`.
 
 ## Installation
 
@@ -220,7 +221,7 @@ concurrently, and inserts every file's records into `db`:
 
 ```dart
 import 'package:searchlight/searchlight.dart';
-import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
+import 'package:searchlight_parsedoc/io.dart';
 
 Future<void> main() async {
   final db = Searchlight.create(
@@ -305,6 +306,8 @@ and return `Future<ParsedDocument>`.
   HTML document, extracts blocks, and sets `title` to the normalized `<title>`
   text (or `null`). Empty or whitespace-only input returns an empty
   `ParsedDocument`.
+The file parsers below are in `package:searchlight_parsedoc/io.dart`.
+
 - **`parseMarkdownFile(String path, {ParseOptions options})`** and
   **`parseHtmlFile(String path, {ParseOptions options})`:** read the file from
   disk and populate `ParsedDocument.sourcePath` with `path`.

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:searchlight/searchlight.dart';
-import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
+import 'package:searchlight_parsedoc/io.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -7,7 +7,8 @@ import 'package:searchlight/searchlight.dart';
 import '../api/populate.dart';
 import '../api/populate_options.dart';
 
-Future<void> populateFromGlobFiles(
+/// Populates [db] from every `.html` and `.md` file matching [pattern].
+Future<void> populateFromGlob(
   Searchlight db,
   String pattern, {
   PopulateOptions options = const PopulateOptions(),

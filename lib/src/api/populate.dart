@@ -1,6 +1,5 @@
 import 'populate_options.dart';
 import '../runtime/searchlight_population.dart';
-import '../io/populate_from_glob.dart';
 import 'package:searchlight/searchlight.dart';
 
 const defaultHtmlSchema = <String, String>{
@@ -24,12 +23,4 @@ Future<List<String>> populate(
   PopulateOptions options = const PopulateOptions(),
 }) {
   return populateSearchlight(db, data, fileType, options: options);
-}
-
-Future<void> populateFromGlob(
-  Searchlight db,
-  String pattern, {
-  PopulateOptions options = const PopulateOptions(),
-}) {
-  return populateFromGlobFiles(db, pattern, options: options);
 }
