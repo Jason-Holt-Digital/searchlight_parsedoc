@@ -121,8 +121,9 @@ class ParsedDocument {
   /// Like [plainText], but without the first `h1` block whose text equals
   /// [title], and with no fallback to [title].
   ///
-  /// Use it as the content field when [title] is indexed separately, so
-  /// the title is not counted twice.
+  /// For Markdown, use it as the content field when [title] is indexed
+  /// separately, so the title is not counted twice. HTML keeps its block
+  /// tagged `title`, so the title text stays in [bodyText].
   String get bodyText {
     final segments = <String>[];
     var skippedPromotedTitle = false;
