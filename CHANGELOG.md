@@ -4,8 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
 ### Changed
 
+- **Breaking:** requires `searchlight` `^0.4.0`.
+- **Breaking:** flat records (`parseFile`, `populate`, `populateFromGlob`)
+  and parsed documents (`parseMarkdownString`, `parseHtmlString` and the
+  file parsers) come from one pipeline with one merge, one transform and
+  one options type. The parsers take `PopulateOptions`, and its
+  `transformFn` (`NodeContent`) applies to both. `ParseOptions`,
+  `ParsedocTransform`, `ParsedNode` and `ParsedocTransformContext` are
+  removed. `PopulateOptions.basePath` now also prefixes block paths.
+  Flat-record output is unchanged for every pinned case.
+- **Breaking:** `ParsedBlock.attributes` is a `Map<String, Object?>`, so it
+  can hold the `additionalProperties` a transform adds.
+- A transform on a parsed document now works as it does for flat records:
+  a changed tag or attributes apply to the text inside the element, a
+  changed `content` replaces that text, and changed `raw` markup is read
+  once without being transformed again.
+- Block paths skip comments when numbering an element's children, as
+  flat-record paths do, so a block after a comment inside an element has a
+  lower index than before.
 - **Breaking:** the file helpers `populateFromGlob`, `parseLocalFile`,
   `parseMarkdownFile`, `parseHtmlFile` and
   `UnsupportedParsedocFileTypeError` move to

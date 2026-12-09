@@ -80,7 +80,7 @@ Map<String, Object?> documentJson(ParsedDocument d) => {
 Future<Map<String, Object?>> documentOutputs() async {
   final docs = <String, Object?>{};
   for (final strategy in MergeStrategy.values) {
-    final options = ParseOptions(mergeStrategy: strategy);
+    final options = PopulateOptions(mergeStrategy: strategy);
     docs['html/${strategy.name}'] = documentJson(
       await parseHtmlString(
         '<html><head><title>T</title></head><body>$htmlCase</body></html>',

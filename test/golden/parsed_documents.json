@@ -38,13 +38,13 @@
       {
         "tag": "h1",
         "text": "Head",
-        "path": "root[0].html[1].body[2]",
+        "path": "root[0].html[1].body[1]",
         "attributes": {}
       },
       {
         "tag": "h2",
         "text": "Sub",
-        "path": "root[0].html[1].body[3]",
+        "path": "root[0].html[1].body[2]",
         "attributes": {
           "class": "x"
         }
@@ -52,13 +52,13 @@
       {
         "tag": "i",
         "text": "title",
-        "path": "root[0].html[1].body[3].h2[1]",
+        "path": "root[0].html[1].body[2].h2[1]",
         "attributes": {}
       },
       {
         "tag": "p",
         "text": "Tail",
-        "path": "root[0].html[1].body[4]",
+        "path": "root[0].html[1].body[3]",
         "attributes": {}
       }
     ]
@@ -170,13 +170,13 @@
       {
         "tag": "h1",
         "text": "Head",
-        "path": "root[0].html[1].body[2]",
+        "path": "root[0].html[1].body[1]",
         "attributes": {}
       },
       {
         "tag": "h2",
         "text": "Sub",
-        "path": "root[0].html[1].body[3]",
+        "path": "root[0].html[1].body[2]",
         "attributes": {
           "class": "x"
         }
@@ -184,13 +184,13 @@
       {
         "tag": "i",
         "text": "title",
-        "path": "root[0].html[1].body[3].h2[1]",
+        "path": "root[0].html[1].body[2].h2[1]",
         "attributes": {}
       },
       {
         "tag": "p",
         "text": "Tail",
-        "path": "root[0].html[1].body[4]",
+        "path": "root[0].html[1].body[3]",
         "attributes": {}
       }
     ]
@@ -338,19 +338,19 @@
       {
         "tag": "h1",
         "text": "Head",
-        "path": "root[0].html[1].body[2]",
+        "path": "root[0].html[1].body[1]",
         "attributes": {}
       },
       {
         "tag": "h1",
         "text": "Head",
+        "path": "root[0].html[1].body[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
         "path": "root[0].html[1].body[2]",
-        "attributes": {}
-      },
-      {
-        "tag": "h2",
-        "text": "Sub",
-        "path": "root[0].html[1].body[3]",
         "attributes": {
           "class": "x"
         }
@@ -358,7 +358,7 @@
       {
         "tag": "h2",
         "text": "Sub",
-        "path": "root[0].html[1].body[3]",
+        "path": "root[0].html[1].body[2]",
         "attributes": {
           "class": "x"
         }
@@ -366,25 +366,25 @@
       {
         "tag": "i",
         "text": "title",
-        "path": "root[0].html[1].body[3].h2[1]",
+        "path": "root[0].html[1].body[2].h2[1]",
         "attributes": {}
       },
       {
         "tag": "i",
         "text": "title",
-        "path": "root[0].html[1].body[3].h2[1]",
+        "path": "root[0].html[1].body[2].h2[1]",
         "attributes": {}
       },
       {
         "tag": "p",
         "text": "Tail",
-        "path": "root[0].html[1].body[4]",
+        "path": "root[0].html[1].body[3]",
         "attributes": {}
       },
       {
         "tag": "p",
         "text": "Tail",
-        "path": "root[0].html[1].body[4]",
+        "path": "root[0].html[1].body[3]",
         "attributes": {}
       }
     ]

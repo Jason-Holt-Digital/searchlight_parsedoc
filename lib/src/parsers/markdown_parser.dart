@@ -1,21 +1,20 @@
 import 'package:html/parser.dart' as html_parser;
 import 'package:markdown/markdown.dart' as markdown;
 
-import '../searchlight_parsedoc_base.dart';
-import 'dom_block_parser.dart';
+import '../api/populate_options.dart';
+import '../models/parsed_document.dart';
+import '../runtime/searchlight_population.dart';
 
 Future<ParsedDocument> parseMarkdownString(
   String source, {
-  ParseOptions options = const ParseOptions(),
+  PopulateOptions options = const PopulateOptions(),
 }) async {
   if (source.trim().isEmpty) {
     return const ParsedDocument(format: ParsedFormat.markdown);
   }
 
-  final renderedHtml = markdown.markdownToHtml(source);
-  final fragment = html_parser.parseFragment(renderedHtml);
-  final blocks = extractBlocks(fragment.nodes, options: options);
-
+  final fragment = html_parser.parseFragment(markdown.markdownToHtml(source));
+  final blocks = parseBlocks(fragment.nodes, options);
   return ParsedDocument(
     format: ParsedFormat.markdown,
     title: findFirstBlockText(blocks, tag: 'h1'),

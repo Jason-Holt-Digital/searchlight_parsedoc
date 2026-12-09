@@ -19,12 +19,7 @@ Future<void> populateFromGlob(
   }
 
   await Future.wait([
-    for (final file in files)
-      _populateFromFile(
-        db,
-        file,
-        options: options,
-      ),
+    for (final file in files) _populateFromFile(db, file, options: options),
   ]);
 }
 
@@ -63,9 +58,9 @@ String _fileTypeFor(String path) {
     'html' => 'html',
     'md' => 'md',
     _ => throw ArgumentError.value(
-        path,
-        'path',
-        'Supported file extensions are .html and .md.',
-      ),
+      path,
+      'path',
+      'Supported file extensions are .html and .md.',
+    ),
   };
 }

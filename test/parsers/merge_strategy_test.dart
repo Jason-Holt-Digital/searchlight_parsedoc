@@ -5,19 +5,22 @@ void main() {
   test('mergeStrategy merge combines consecutive sibling paragraphs', () async {
     final doc = await parseHtmlString(
       '<div><p>First</p><p>Second</p></div>',
-      options: const ParseOptions(mergeStrategy: MergeStrategy.merge),
+      options: const PopulateOptions(mergeStrategy: MergeStrategy.merge),
     );
 
     expect(doc.blocks.length, 1);
     expect(doc.blocks.single.text, 'First Second');
   });
 
-  test('mergeStrategy split keeps consecutive sibling paragraphs separate', () async {
-    final doc = await parseHtmlString(
-      '<div><p>First</p><p>Second</p></div>',
-      options: const ParseOptions(mergeStrategy: MergeStrategy.split),
-    );
+  test(
+    'mergeStrategy split keeps consecutive sibling paragraphs separate',
+    () async {
+      final doc = await parseHtmlString(
+        '<div><p>First</p><p>Second</p></div>',
+        options: const PopulateOptions(mergeStrategy: MergeStrategy.split),
+      );
 
-    expect(doc.blocks.map((block) => block.text), ['First', 'Second']);
-  });
+      expect(doc.blocks.map((block) => block.text), ['First', 'Second']);
+    },
+  );
 }

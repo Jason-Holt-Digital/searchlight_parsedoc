@@ -31,7 +31,6 @@ A focused lance of heat.
         'path': const TypedField(SchemaType.string),
       }),
     );
-    addTearDown(db.dispose);
 
     final records = await const ParsedocRecordLoader().loadSupportedFile(
       filePath: file.path,

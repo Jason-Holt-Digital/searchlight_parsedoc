@@ -1,4 +1,4 @@
-import '../searchlight_parsedoc_base.dart';
+import '../models/merge_strategy.dart';
 
 typedef PopulateFnContext = Map<String, Object?>;
 typedef DefaultSchemaElement = Map<String, Object?>;
@@ -30,16 +30,13 @@ class NodeContent {
       raw: raw ?? this.raw,
       content: content ?? this.content,
       properties: properties ?? this.properties,
-      additionalProperties:
-          additionalProperties ?? this.additionalProperties,
+      additionalProperties: additionalProperties ?? this.additionalProperties,
     );
   }
 }
 
-typedef TransformFn = NodeContent Function(
-  NodeContent node,
-  PopulateFnContext context,
-);
+typedef TransformFn =
+    NodeContent Function(NodeContent node, PopulateFnContext context);
 
 class PopulateOptions {
   const PopulateOptions({

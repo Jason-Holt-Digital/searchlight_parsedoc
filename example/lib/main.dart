@@ -94,7 +94,6 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
     _queryController
       ..removeListener(_runSearch)
       ..dispose();
-    _source?.dispose();
     super.dispose();
   }
 
@@ -122,9 +121,7 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
       _selectedRecord = null;
     });
 
-    final previous = _source;
     _source = null;
-    await previous?.dispose();
 
     try {
       final loadResult = await widget.folderSourceLoader.load(rootPath);
@@ -139,10 +136,7 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
         discoveredCount: loadResult.discoveredSupportedFiles,
         issues: loadResult.issues,
       );
-      if (!mounted) {
-        await nextSource.dispose();
-        return;
-      }
+      if (!mounted) return;
 
       setState(() {
         _source = nextSource;
