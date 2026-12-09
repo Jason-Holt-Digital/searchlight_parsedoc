@@ -49,3 +49,9 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+
+dependency_overrides:
+  searchlight:
+    git:
+      url: https://github.com/Jason-Holt-Digital/searchlight.git
+      ref: 84a1a5f
