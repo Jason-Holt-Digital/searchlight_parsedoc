@@ -1,7 +1,11 @@
-import 'populate_options.dart';
-import '../runtime/searchlight_population.dart';
+import 'dart:convert';
 
+import 'package:html/parser.dart' as html_parser;
+import 'package:markdown/markdown.dart' as markdown;
 import 'package:searchlight/searchlight.dart';
+
+import '../runtime/searchlight_population.dart';
+import 'populate_options.dart';
 
 /// The field types of a [DefaultSchemaElement]: `type`, `content` and
 /// `path`, all strings.
@@ -35,8 +39,32 @@ Future<List<DefaultSchemaElement>> parseFile(
   Object data,
   String fileType, {
   PopulateOptions options = const PopulateOptions(),
-}) {
-  return parseParsedocData(data, fileType, options: options);
+}) async {
+  final source = _coerceSource(data);
+  final nodes = switch (fileType) {
+    'html' => html_parser.parseFragment(source).nodes,
+    'md' =>
+      html_parser
+          .parse(
+            '<html><head></head><body>'
+            '${markdown.markdownToHtml(source)}</body></html>',
+          )
+          .nodes,
+    _ => throw ArgumentError.value(
+      fileType,
+      'fileType',
+      'Supported values are "html" and "md".',
+    ),
+  };
+  return [
+    for (final block in parseBlocks(nodes, options))
+      {
+        'type': block.tag,
+        'content': block.text,
+        'path': block.path,
+        'properties': block.attributes,
+      },
+  ];
 }
 
 /// Parses [data] like [parseFile] and inserts the records into [db] with
@@ -51,6 +79,17 @@ Future<List<String>> populate(
   Object data,
   String fileType, {
   PopulateOptions options = const PopulateOptions(),
-}) {
-  return populateSearchlight(db, data, fileType, options: options);
+}) async {
+  final records = await parseFile(data, fileType, options: options);
+  return db.insertMultiple(records);
+}
+
+String _coerceSource(Object data) {
+  if (data is String) return data;
+  if (data is List<int>) return utf8.decode(data);
+  throw ArgumentError.value(
+    data,
+    'data',
+    'Supported values are String and List<int>.',
+  );
 }
