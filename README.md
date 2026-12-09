@@ -1,95 +1,52 @@
 # Searchlight Parsedoc
 
 [![Pub Version](https://img.shields.io/pub/v/searchlight_parsedoc)](https://pub.dev/packages/searchlight_parsedoc)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kingdomseed/searchlight_parsedoc)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Repository](https://img.shields.io/badge/repository-Jason--Holt--Digital%2Fsearchlight__parsedoc-24292f)](https://github.com/Jason-Holt-Digital/searchlight_parsedoc)
 [![Publisher](https://img.shields.io/badge/publisher-jasonholtdigital.com-2b7cff)](https://pub.dev/publishers/jasonholtdigital.com)
 
-Searchlight Parsedoc is a pure Dart HTML and Markdown helper package for the
-Searchlight ecosystem.
+`searchlight_parsedoc` turns HTML and Markdown into flat records or typed block
+models ready to index with [`searchlight`](https://pub.dev/packages/searchlight)
+`^0.3.0`. Use the flat helpers to populate a database in one call, or the typed
+parsers to build a `ParsedDocument` and map it into your own schema.
 
-Companion core package:
+## Pick the Right API
 
-- [`searchlight`](https://pub.dev/packages/searchlight) provides the core
-  indexing, querying, and persistence runtime this package builds on.
+| Need | Use | Input / Extensions |
+| --- | --- | --- |
+| Populate a `Searchlight` database directly from HTML or Markdown | `populate`, `parseFile` | `String` or UTF-8 `List<int>`; `fileType` is `'html'` or `'md'` |
+| Populate a `Searchlight` database from a folder of files | `populateFromGlob` | `.html` and `.md` files only |
+| Extract a typed `ParsedDocument` (`title`, `plainText`, `bodyText`, `blocks`) or map into a custom schema | `parseMarkdownString`, `parseHtmlString`, `parseLocalFile`, `SearchlightDocumentRecordMapper`, `SearchlightBlockRecordMapper` | `String`, or `.md`, `.markdown`, `.html`, `.htm` via `parseLocalFile` |
 
-It turns HTML and Markdown into flat Searchlight-ready records through this
-helper surface:
-
-- `defaultHtmlSchema`
-- `parseFile(...)`
-- `populate(...)`
-- `populateFromGlob(...)`
-
-## Status
-
-`searchlight_parsedoc` currently exposes this documented helper contract:
-
-- `defaultHtmlSchema`
-- `parseFile(data, fileType, options: ...)`
-- `populate(db, data, fileType, options: ...)`
-- `populateFromGlob(db, pattern, options: ...)`
-- `MergeStrategy`
-- `NodeContent`
-- `TransformFn`
-- `PopulateFnContext`
-
-Important package-shape note:
-
-- the package is helper-driven, not a create-time plugin object
-- the public package surface stays intentionally narrow
-
-## Platform Support
-
-`searchlight_parsedoc` is a pure Dart package, but the current top-level import
-also exports `dart:io` helpers such as `populateFromGlob(...)`,
-`parseMarkdownFile(...)`, `parseHtmlFile(...)`, and `parseLocalFile(...)`.
-
-That means:
-
-- import `package:searchlight_parsedoc/searchlight_parsedoc.dart` only in Dart
-  or Flutter VM targets for now
-- `parseFile(...)` and `populate(...)` accept `String` or `List<int>` input
-- separate web-safe exports are not available yet
+**Platform support:** Dart VM and native Flutter targets only (mobile, desktop,
+CLI, server). The single package entrypoint exports `dart:io` file helpers
+(`populateFromGlob`, `parseLocalFile`, `parseMarkdownFile`, `parseHtmlFile`),
+so it does not compile for the web (`dart2js` / `dart2wasm`).
 
 ## Installation
 
-```bash
-dart pub add searchlight_parsedoc
+Requires Dart `^3.11.4` and `searchlight` `^0.3.0`.
 
-# or from a Flutter app
-flutter pub add searchlight_parsedoc
+```bash
+dart pub add searchlight searchlight_parsedoc
+
+# or in a Flutter app
+flutter pub add searchlight searchlight_parsedoc
 ```
 
 ## Quick Start
 
-Create a Searchlight database that covers the minimal searchable Parsedoc
-fields:
+Create a `Searchlight` database with `type`, `content`, and `path` string
+fields, populate it from Markdown or HTML, and search with `Query.parse`:
 
 ```dart
-import 'package:searchlight/searchlight.dart';
-import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
-
-final db = Searchlight.create(
-  schema: Schema({
-    'type': const TypedField(SchemaType.string),
-    'content': const TypedField(SchemaType.string),
-    'path': const TypedField(SchemaType.string),
-  }),
-);
-```
-
-Populate it from Markdown or HTML content:
-
-```dart
-import 'dart:convert';
-
 import 'package:searchlight/searchlight.dart';
 import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
 
 Future<void> main() async {
   final db = Searchlight.create(
+    stemming: true,
+    useDefaultStopWords: true,
     schema: Schema({
       'type': const TypedField(SchemaType.string),
       'content': const TypedField(SchemaType.string),
@@ -99,7 +56,7 @@ Future<void> main() async {
 
   final ids = await populate(
     db,
-    utf8.encode('# Ember Lance\n\nA focused lance of heat.'),
+    '# Ember Lance\n\nA focused lance of heat.',
     'md',
   );
 
@@ -108,23 +65,40 @@ Future<void> main() async {
     properties: const ['content'],
   );
 
-  print(ids);
-  print(result.count);
-
+  print('Inserted ${ids.length} records, matched ${result.count}');
   await db.dispose();
 }
 ```
 
-Inspect extracted records without inserting them:
+A few defaults to know up front:
+
+- **`defaultHtmlSchema`** is a `const Map<String, String>`
+  (`{'type': 'string', 'content': 'string', 'path': 'string'}`) describing the
+  minimal fields for `populate`. Pass a `Schema` of `TypedField` entries to
+  `Searchlight.create`, not `defaultHtmlSchema` directly.
+- **Stemming and stop words:** `Searchlight.create` defaults to `stemming: false`
+  and no stop words. Pass `stemming: true, useDefaultStopWords: true` to enable
+  English stemming and stop-word filtering (matching `Query.parse` and
+  `DiskCollection.open` defaults).
+- **Highlighting matches:** `Searchlight.search` returns UTF-16 `hit.matches`
+  ranges directly on each hit. Pair with
+  [`searchlight_highlight`](https://pub.dev/packages/searchlight_highlight) if
+  you also want trimmed excerpts or HTML `<mark>` output.
+
+## Flat Records (`parseFile`, `populate`, `populateFromGlob`)
+
+### `parseFile` and `populate`
+
+Use `parseFile` to inspect extracted records without inserting them, or
+`populate` to parse and call `db.insertMultiple` in one step (returning the
+assigned `List<String>` document IDs).
 
 ```dart
-import 'dart:convert';
-
 import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
 
 Future<void> main() async {
   final records = await parseFile(
-    utf8.encode('<div><p>First</p><p>Second</p></div>'),
+    '<div><p>First</p><p>Second</p></div>',
     'html',
   );
 
@@ -132,9 +106,9 @@ Future<void> main() async {
 }
 ```
 
-The extracted record shape follows the current helper contract:
+Each returned `DefaultSchemaElement` (`Map<String, Object?>`) has this shape:
 
-```dart
+```text
 {
   'type': 'p',
   'content': 'First Second',
@@ -143,44 +117,104 @@ The extracted record shape follows the current helper contract:
 }
 ```
 
-`properties` is optional record metadata. It is not part of
-`defaultHtmlSchema`, and Searchlight does not need it declared in the schema
-unless you choose to model it yourself outside the default helper path.
+- **`type`:** parent HTML tag name (`'p'`, `'h1'`, `'li'`, ...).
+- **`content`:** text with whitespace runs collapsed to single spaces and
+  trimmed.
+- **`path`:** parent DOM path, prefixed with `PopulateOptions.basePath` when
+  set.
+- **`properties`:** element attributes merged with any `additionalProperties`
+  from `transformFn`. Searchlight stores undeclared keys on the `Document`, so
+  `properties` does not need to be in your `Schema` unless you want Searchlight
+  to index or filter nested keys inside it.
 
-## Merge Strategies
+Input contracts and failure modes:
 
-Parsedoc exposes these merge modes:
+- **`data`:** accepts `String` or UTF-8 `List<int>`. Any other type throws
+  `ArgumentError`; invalid UTF-8 bytes throw `FormatException`.
+- **`fileType`:** accepts exact lowercase `'html'` or `'md'`. Any other value
+  (including `'markdown'`, `'htm'`, or uppercase `'HTML'`) throws
+  `ArgumentError`.
+- **Skipped nodes:** whitespace-only text nodes, HTML comments, and bare
+  top-level text without an enclosing HTML element (in `'html'` mode) produce
+  no records.
 
-- `MergeStrategy.merge`: merge consecutive compatible sibling text nodes
-- `MergeStrategy.split`: emit one record per text node
-- `MergeStrategy.both`: emit split records plus a merged companion record
+### Merge Strategies (`MergeStrategy`)
 
-## Transform Contract
+Control sibling merging with `PopulateOptions(mergeStrategy: ...)` (or
+`ParseOptions(mergeStrategy: ...)`). Default: `MergeStrategy.merge`.
 
-The transform contract looks like this:
+- **`MergeStrategy.merge`** (default): combines consecutive records that share
+  the same tag (`type`) and parent path prefix (everything before the last
+  `[index]`). Joins `content` with a single space, keeps the first record's
+  `path`, and merges `properties` with earlier keys winning on collision.
+- **`MergeStrategy.split`:** emits one record per text node without merging.
+- **`MergeStrategy.both`:** emits every individual split record plus a
+  cumulative merged companion record. Two consecutive sibling `<p>` elements
+  emit 3 records (first, second, merged); a single unmerged element emits 2
+  identical records.
+
+### Transforming Nodes (`TransformFn` and `NodeContent`)
+
+Pass `transformFn`, `context`, and `basePath` through `PopulateOptions`:
 
 ```dart
-final options = PopulateOptions(
-  transformFn: (node, context) {
-    return node.copyWith(
-      additionalProperties: {'section': context['section']},
-    );
-  },
-  context: const {'section': 'intro'},
-);
+import 'package:searchlight/searchlight.dart';
+import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
+
+Future<List<String>> populateSection(Searchlight db) {
+  final options = PopulateOptions(
+    mergeStrategy: MergeStrategy.split,
+    basePath: 'guides/intro.html/',
+    context: const {'section': 'intro'},
+    transformFn: (node, context) {
+      return node.copyWith(
+        additionalProperties: {'section': context['section']},
+      );
+    },
+  );
+
+  return populate(
+    db,
+    '<p>First</p><p>Second</p>',
+    'html',
+    options: options,
+  );
+}
 ```
 
-`NodeContent` exposes:
+`TransformFn` has signature
+`NodeContent Function(NodeContent node, PopulateFnContext context)`, where
+`PopulateFnContext` is `Map<String, Object?>`. It runs top-down on every HTML
+element, receiving a shallow copy of `PopulateOptions.context` per top-level
+node so `options.context` is never mutated.
 
-- `tag`
-- `raw`
-- `content`
-- `properties`
-- `additionalProperties`
+`NodeContent` fields (all supported in `copyWith`):
 
-## Folder Population
+- **`tag` (`String`):** element tag name.
+- **`raw` (`String`):** element `outerHtml`.
+- **`content` (`String`):** whitespace-normalized element text.
+- **`properties` (`Map<String, Object?>?`):** element attributes.
+- **`additionalProperties` (`Map<String, Object?>?`):** extra keys merged into
+  the record's `properties` map (overriding colliding keys in `properties`).
 
-For VM targets, `populateFromGlob(...)` provides folder-ingestion helpers:
+How edits in `transformFn` behave:
+
+- **Changing `raw`:** re-parses `raw` as an HTML fragment. If its first node is
+  an element, that element replaces the current one with `additionalProperties`
+  merged onto its attributes; otherwise a synthetic element is created with
+  `tag`, `properties`, `additionalProperties`, and a single text child from
+  `content`.
+- **Changing `content` (without changing `raw`):** replaces the element's
+  children with one text node containing the new `content` and stops descending
+  into original child elements.
+- **Changing `tag`, `properties`, or `additionalProperties` (without changing
+  `raw` or `content`):** continues traversing original children with the
+  updated metadata.
+
+### Populating From a Glob (`populateFromGlob`)
+
+`populateFromGlob` lists files matching a `package:glob` pattern, reads them
+concurrently, and inserts every file's records into `db`:
 
 ```dart
 import 'package:searchlight/searchlight.dart';
@@ -195,68 +229,148 @@ Future<void> main() async {
     }),
   );
 
-  await populateFromGlob(db, 'content/*');
+  await populateFromGlob(db, 'content/**.{md,html}');
   await db.dispose();
 }
 ```
 
-Current note:
+Watch out for two contracts on `populateFromGlob`:
 
-- the current helper supports `.md` and `.html`
-- `.markdown` and `.htm` are not part of the current documented helper surface
+- **Extensions:** `fileType` is inferred case-insensitively from the file
+  extension, and only `.md` and `.html` are supported. Any other matched file
+  (including `.markdown`, `.htm`, or extensionless files) throws
+  `ArgumentError`, and matching a directory throws `FileSystemException`. Scope
+  your pattern to `.md` and `.html` files instead of `*` when a folder may
+  contain other files or subdirectories.
+- **`basePath` override:** `populateFromGlob` sets each file's `basePath` to
+  `'${file.path}/'`, overriding any `basePath` passed in `options`.
+  `transformFn`, `mergeStrategy`, and `context` from `options` still apply.
 
-## Additive Dart APIs
+## Typed Document Parsing and Record Mappers
 
-Beyond the core helper surface, this package also keeps additive Dart-oriented
-parser/model APIs:
+Use the typed parser API when you want a `ParsedDocument` with an extracted
+`title`, `plainText`, and `bodyText`, need `.markdown` or `.htm` file
+extensions, or want to index one record per document (or per block) in your own
+Searchlight schema.
 
-- `ParsedFormat`
-- `ParsedBlock`
-- `ParsedDocument`
-- `parseMarkdownString(...)`
-- `parseHtmlString(...)`
-- `parseMarkdownFile(...)`
-- `parseHtmlFile(...)`
-- `parseLocalFile(...)`
-- `SearchlightDocumentRecordMapper`
-- `SearchlightBlockRecordMapper`
+```dart
+import 'package:searchlight/searchlight.dart';
+import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
 
-These APIs are additive. They are useful for Dart apps, but they are not part
-of the narrow helper contract described above.
+Future<void> main() async {
+  final doc = await parseMarkdownString(
+    '# Ember Lance\n\nA focused lance of heat.',
+  );
 
-## Combining With `searchlight_highlight`
+  final record = const SearchlightDocumentRecordMapper().map(
+    id: 'ember-lance',
+    document: doc,
+  );
 
-Use `searchlight_parsedoc` to extract Markdown and HTML into Searchlight-ready
-records, then pair it with
-[`searchlight_highlight`](https://pub.dev/packages/searchlight_highlight) when
-you want post-search snippets, highlighted match ranges, or rendered excerpts.
+  final db = Searchlight.create(
+    stemming: true,
+    useDefaultStopWords: true,
+    schema: Schema({
+      'title': const TypedField(SchemaType.string),
+      'content': const TypedField(SchemaType.string),
+      'sourcePath': const TypedField(SchemaType.string),
+      'format': const TypedField(SchemaType.enumType),
+    }),
+  );
+
+  db.insert(record);
+
+  final result = db.search(
+    query: Query.parse('heat'),
+    properties: const ['title', 'content'],
+  );
+  print(result.hits.single.document.getString('title')); // Ember Lance
+
+  await db.dispose();
+}
+```
+
+### Parsers
+
+All parsers accept an optional `ParseOptions` (default `const ParseOptions()`)
+and return `Future<ParsedDocument>`.
+
+- **`parseMarkdownString(String source, {ParseOptions options})`:** renders
+  Markdown to HTML, extracts blocks, and sets `title` to the first non-empty
+  `h1` block (or `null`). Empty or whitespace-only input returns an empty
+  `ParsedDocument`.
+- **`parseHtmlString(String source, {ParseOptions options})`:** parses a full
+  HTML document, extracts blocks, and sets `title` to the normalized `<title>`
+  text (or `null`). Empty or whitespace-only input returns an empty
+  `ParsedDocument`.
+- **`parseMarkdownFile(String path, {ParseOptions options})`** and
+  **`parseHtmlFile(String path, {ParseOptions options})`:** read the file from
+  disk and populate `ParsedDocument.sourcePath` with `path`.
+- **`parseLocalFile(String path, {ParseOptions options})`:** dispatches by
+  case-insensitive file extension: `.md` and `.markdown` call
+  `parseMarkdownFile`; `.html` and `.htm` call `parseHtmlFile`. Any other
+  extension throws `UnsupportedParsedocFileTypeError` (exposing `.path`).
+
+### Models and `ParseOptions`
+
+- **`ParsedDocument`:** `format` (`ParsedFormat.markdown` or
+  `ParsedFormat.html`), `sourcePath` (`String?`), `title` (`String?`), `blocks`
+  (`List<ParsedBlock>`), `plainText` (all non-empty block texts joined by `' '`,
+  falling back to `title`), and `bodyText` (same as `plainText`, skipping the
+  first `h1` block whose text equals `title`).
+- **`ParsedBlock`:** `tag` (`String`), `text` (`String`), `path` (`String`),
+  `attributes` (`Map<String, String>`), plus `copyWith`.
+- **`ParseOptions`:** `mergeStrategy` (default `MergeStrategy.merge`),
+  `transform` (`ParsedocTransform?`), and `context`
+  (`ParsedocTransformContext`, alias for `Map<String, Object?>`, default
+  `const {}`).
+- **`ParsedocTransform` / `ParsedNode`:** signature
+  `ParsedNode Function(ParsedNode node, ParsedocTransformContext context)`.
+  `ParsedNode` exposes `tag`, `text`, `rawMarkup`, `attributes`
+  (`Map<String, String>`), and `copyWith`. Changing `rawMarkup` re-parses and
+  visits the replacement fragment; changing `tag`, `text`, or `attributes`
+  without changing `rawMarkup` emits one `ParsedBlock` for that element instead
+  of descending into its children.
+
+### Record Mappers
+
+- **`SearchlightDocumentRecordMapper().map(id: ..., document: ...)`** returns
+  one `Map<String, Object?>` with keys `id`, `title`, `content`
+  (`document.bodyText`), `sourcePath`, and `format` (`'markdown'` or `'html'`).
+- **`SearchlightBlockRecordMapper().map(documentId: ..., document: ...)`**
+  returns a `List<Map<String, Object?>>`, one per `ParsedBlock`, with keys `id`
+  (`'$documentId#$index'`), `documentId`, `sourcePath`, `format`, `tag`,
+  `content` (`block.text`), `path`, and `attributes`.
+
+`title` and `sourcePath` are `null` when unavailable (for example,
+`parseMarkdownString` leaves `sourcePath` as `null`). Searchlight skips `null`
+fields on insert; read nullable fields back with `document.tryGetString(...)`.
+
+## Upgrading from 0.2.x to 0.3.0
+
+`searchlight_parsedoc` `0.3.0` requires `searchlight` `^0.3.0`. Its own parsing
+and population APIs are unchanged, so only your Searchlight usage needs updates:
+
+- Replace `db.search(term: '...')` calls with
+  `db.search(query: Query.parse('...'))`. Searchlight `0.3.0` also removes the
+  `exact`, `tolerance` and `threshold` parameters, fuzzy matching, and
+  `SearchMode`; quote words in the query to match them whole.
+- Rebuild persisted indexes saved by Searchlight `0.2.x` from source documents,
+  because `searchlight` `0.3.0` updates tokenization and cannot restore `0.2.x`
+  snapshots.
 
 ## Example App
 
-The repo includes a Flutter desktop validation app under
-[`example/`](example/README.md).
+[`example/`](example/README.md) contains a Flutter desktop app (configured for
+macOS, with desktop folder loading for macOS, Windows, and Linux) that picks a
+folder of `.md` and `.html` files, populates a `Searchlight` database using
+`defaultHtmlSchema`, `populate`, and `parseFile`, searches with `Query.parse`,
+and previews Markdown or raw source beside each record's extracted `path`.
 
-That app is intentionally wired through the public package surface:
+## License
 
-- it depends on published [`searchlight`](https://pub.dev/packages/searchlight)
-  from pub.dev
-- it depends on local `searchlight_parsedoc` by path
-- it loads a folder of live `.md` and `.html` files
-- it uses `populate(...)` plus `parseFile(...)`
-- it searches the populated Searchlight database
-- it can be paired with `searchlight_highlight` after search for snippets or
-  highlighted match ranges
-- it lets you inspect extracted record paths alongside the source preview
-
-## Additional Information
-
-This package follows Searchlight's architecture split:
-
-- `searchlight` core owns indexing and search
-- companion packages own source-format extraction and ingestion helpers
-
-## License And Attribution
+Apache License 2.0. See [LICENSE](LICENSE).
 
 Searchlight Parsedoc is an independent pure Dart package for the Searchlight
-ecosystem. It credits Orama Parsedoc for inspiration and package-shape audit
-work, but it is not affiliated with or endorsed by the Orama project.
+ecosystem. It was inspired by Orama's parsedoc plugin and is not affiliated
+with or endorsed by the Orama project.
