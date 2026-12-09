@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
   `UnsupportedParsedocFileTypeError` move to
   `package:searchlight_parsedoc/io.dart`. The main library no longer
   imports `dart:io`, so it compiles for the web.
+- **Breaking:** `populateFromGlobFiles` is removed; call `populateFromGlob`
+  from `package:searchlight_parsedoc/io.dart` instead.
 
 ## [0.3.0] - 2026-12-09
 
