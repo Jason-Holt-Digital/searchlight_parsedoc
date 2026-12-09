@@ -29,7 +29,7 @@ APIs run through one parsing pipeline and share one options type,
 
 ## Installation
 
-Requires Dart `^3.11.4` and `searchlight` `^0.4.0`. Add both packages to
+Requires Dart `^3.14.0` and `searchlight` `^0.4.0`. Add both packages to
 `pubspec.yaml`.
 
 ```yaml

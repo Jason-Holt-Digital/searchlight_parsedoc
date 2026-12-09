@@ -1,6 +1,6 @@
 name: searchlight_parsedoc
 description: HTML and Markdown parsing and population helpers for Searchlight, with file helpers for native platforms.
-version: 0.4.0
+version: 0.4.1
 homepage: https://github.com/Jason-Holt-Digital/searchlight_parsedoc
 repository: https://github.com/Jason-Holt-Digital/searchlight_parsedoc
 issue_tracker: https://github.com/Jason-Holt-Digital/searchlight_parsedoc/issues
@@ -13,7 +13,7 @@ topics:
   - indexing
 
 environment:
-  sdk: ^3.11.4
+  sdk: ^3.14.0
 
 # Add regular dependencies here.
 dependencies:
