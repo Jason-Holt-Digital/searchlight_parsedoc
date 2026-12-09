@@ -1,0 +1,502 @@
+{
+  "html/merge": {
+    "format": "html",
+    "title": "T",
+    "plainText": "T One two three Four a b Head Sub title Tail",
+    "bodyText": "T One two three Four a b Head Sub title Tail",
+    "blocks": [
+      {
+        "tag": "title",
+        "text": "T",
+        "path": "root[0].html[0].head[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "One",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "b",
+        "text": "two",
+        "path": "root[0].html[1].body[0].div[0].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "three Four",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a b",
+        "path": "root[0].html[1].body[0].div[2].ul[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "h1",
+        "text": "Head",
+        "path": "root[0].html[1].body[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[0].html[1].body[3]",
+        "attributes": {
+          "class": "x"
+        }
+      },
+      {
+        "tag": "i",
+        "text": "title",
+        "path": "root[0].html[1].body[3].h2[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Tail",
+        "path": "root[0].html[1].body[4]",
+        "attributes": {}
+      }
+    ]
+  },
+  "markdown/merge": {
+    "format": "markdown",
+    "title": "Title",
+    "plainText": "Title Para em text. a b Sub More text. Quote line",
+    "bodyText": "Para em text. a b Sub More text. Quote line",
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Title",
+        "path": "root[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Para",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "em",
+        "text": "em",
+        "path": "root[2].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "text.",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a b",
+        "path": "root[4].ul[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[6]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "More text.",
+        "path": "root[8]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Quote line",
+        "path": "root[10].blockquote[1]",
+        "attributes": {}
+      }
+    ]
+  },
+  "html/split": {
+    "format": "html",
+    "title": "T",
+    "plainText": "T One two three Four a b Head Sub title Tail",
+    "bodyText": "T One two three Four a b Head Sub title Tail",
+    "blocks": [
+      {
+        "tag": "title",
+        "text": "T",
+        "path": "root[0].html[0].head[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "One",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "b",
+        "text": "two",
+        "path": "root[0].html[1].body[0].div[0].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "three",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Four",
+        "path": "root[0].html[1].body[0].div[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a",
+        "path": "root[0].html[1].body[0].div[2].ul[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "b",
+        "path": "root[0].html[1].body[0].div[2].ul[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "h1",
+        "text": "Head",
+        "path": "root[0].html[1].body[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[0].html[1].body[3]",
+        "attributes": {
+          "class": "x"
+        }
+      },
+      {
+        "tag": "i",
+        "text": "title",
+        "path": "root[0].html[1].body[3].h2[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Tail",
+        "path": "root[0].html[1].body[4]",
+        "attributes": {}
+      }
+    ]
+  },
+  "markdown/split": {
+    "format": "markdown",
+    "title": "Title",
+    "plainText": "Title Para em text. a b Sub More text. Quote line",
+    "bodyText": "Para em text. a b Sub More text. Quote line",
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Title",
+        "path": "root[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Para",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "em",
+        "text": "em",
+        "path": "root[2].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "text.",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a",
+        "path": "root[4].ul[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "b",
+        "path": "root[4].ul[3]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[6]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "More text.",
+        "path": "root[8]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Quote line",
+        "path": "root[10].blockquote[1]",
+        "attributes": {}
+      }
+    ]
+  },
+  "html/both": {
+    "format": "html",
+    "title": "T",
+    "plainText": "T T One One two two three Four three Four a b a b Head Head Sub Sub title title Tail Tail",
+    "bodyText": "T T One One two two three Four three Four a b a b Head Head Sub Sub title title Tail Tail",
+    "blocks": [
+      {
+        "tag": "title",
+        "text": "T",
+        "path": "root[0].html[0].head[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "title",
+        "text": "T",
+        "path": "root[0].html[0].head[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "One",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "One",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "b",
+        "text": "two",
+        "path": "root[0].html[1].body[0].div[0].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "b",
+        "text": "two",
+        "path": "root[0].html[1].body[0].div[0].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "three",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Four",
+        "path": "root[0].html[1].body[0].div[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "three Four",
+        "path": "root[0].html[1].body[0].div[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a",
+        "path": "root[0].html[1].body[0].div[2].ul[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "b",
+        "path": "root[0].html[1].body[0].div[2].ul[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a b",
+        "path": "root[0].html[1].body[0].div[2].ul[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "h1",
+        "text": "Head",
+        "path": "root[0].html[1].body[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "h1",
+        "text": "Head",
+        "path": "root[0].html[1].body[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[0].html[1].body[3]",
+        "attributes": {
+          "class": "x"
+        }
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[0].html[1].body[3]",
+        "attributes": {
+          "class": "x"
+        }
+      },
+      {
+        "tag": "i",
+        "text": "title",
+        "path": "root[0].html[1].body[3].h2[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "i",
+        "text": "title",
+        "path": "root[0].html[1].body[3].h2[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Tail",
+        "path": "root[0].html[1].body[4]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Tail",
+        "path": "root[0].html[1].body[4]",
+        "attributes": {}
+      }
+    ]
+  },
+  "markdown/both": {
+    "format": "markdown",
+    "title": "Title",
+    "plainText": "Title Title Para Para em em text. text. a b a b Sub Sub More text. More text. Quote line Quote line",
+    "bodyText": "Title Para Para em em text. text. a b a b Sub Sub More text. More text. Quote line Quote line",
+    "blocks": [
+      {
+        "tag": "h1",
+        "text": "Title",
+        "path": "root[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "h1",
+        "text": "Title",
+        "path": "root[0]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Para",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Para",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "em",
+        "text": "em",
+        "path": "root[2].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "em",
+        "text": "em",
+        "path": "root[2].p[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "text.",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "text.",
+        "path": "root[2]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a",
+        "path": "root[4].ul[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "b",
+        "path": "root[4].ul[3]",
+        "attributes": {}
+      },
+      {
+        "tag": "li",
+        "text": "a b",
+        "path": "root[4].ul[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[6]",
+        "attributes": {}
+      },
+      {
+        "tag": "h2",
+        "text": "Sub",
+        "path": "root[6]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "More text.",
+        "path": "root[8]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "More text.",
+        "path": "root[8]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Quote line",
+        "path": "root[10].blockquote[1]",
+        "attributes": {}
+      },
+      {
+        "tag": "p",
+        "text": "Quote line",
+        "path": "root[10].blockquote[1]",
+        "attributes": {}
+      }
+    ]
+  }
+}

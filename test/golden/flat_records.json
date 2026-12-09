@@ -1,0 +1,3400 @@
+{
+  "html/merge/none": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/merge/renameTag": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].heading[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/merge/upperContent": [
+    {
+      "type": "p",
+      "content": "ONE TWO THREE FOUR",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "TAIL",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/merge/rawToElement": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[2].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/merge/rawToText": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item item",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/merge/addProperties": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "html/split/none": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/split/renameTag": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].heading[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/split/upperContent": [
+    {
+      "type": "p",
+      "content": "ONE TWO THREE",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FOUR",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "TAIL",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/split/rawToElement": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[2].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/split/rawToText": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/split/addProperties": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "html/both/none": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/both/renameTag": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].heading[1]",
+      "properties": {}
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].heading[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/both/upperContent": [
+    {
+      "type": "p",
+      "content": "ONE TWO THREE",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FOUR",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "ONE TWO THREE FOUR",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "TAIL",
+      "path": "root[4]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "TAIL",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/both/rawToElement": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[2].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[2].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/both/rawToText": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item item",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {}
+    }
+  ],
+  "html/both/addProperties": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "One",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Four",
+      "path": "root[0].div[1]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "root[0].div[0]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].div[2].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "root[4]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "html/basePath": [
+    {
+      "type": "p",
+      "content": "One",
+      "path": "doc.md/root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "b",
+      "content": "two",
+      "path": "doc.md/root[0].div[0].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "three Four",
+      "path": "doc.md/root[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "doc.md/root[0].div[2].ul[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Head",
+      "path": "doc.md/root[2]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "doc.md/root[3]",
+      "properties": {
+        "class": "x"
+      }
+    },
+    {
+      "type": "i",
+      "content": "title",
+      "path": "doc.md/root[3].h2[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Tail",
+      "path": "doc.md/root[4]",
+      "properties": {}
+    }
+  ],
+  "markdown/merge/none": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/merge/renameTag": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/merge/upperContent": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "PARA EM TEXT.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "MORE TEXT.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "QUOTE LINE",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/merge/rawToElement": [
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/merge/rawToText": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item item",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/merge/addProperties": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "markdown/split/none": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/split/renameTag": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/split/upperContent": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "PARA EM TEXT.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "MORE TEXT.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "QUOTE LINE",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/split/rawToElement": [
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/split/rawToText": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/split/addProperties": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "markdown/both/none": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/both/renameTag": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "heading",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/both/upperContent": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "PARA EM TEXT.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "PARA EM TEXT.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "MORE TEXT.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "MORE TEXT.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "QUOTE LINE",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "QUOTE LINE",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/both/rawToElement": [
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/both/rawToText": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "item item",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "markdown/both/addProperties": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "li",
+      "content": "a",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "b",
+      "path": "root[0].html[1].body[4].ul[3]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "root[0].html[1].body[8]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "root[0].html[1].body[10].blockquote[1]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "markdown/basePath": [
+    {
+      "type": "h1",
+      "content": "Title",
+      "path": "doc.md/root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Para",
+      "path": "doc.md/root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "em",
+      "content": "em",
+      "path": "doc.md/root[0].html[1].body[2].p[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "text.",
+      "path": "doc.md/root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "li",
+      "content": "a b",
+      "path": "doc.md/root[0].html[1].body[4].ul[1]",
+      "properties": {}
+    },
+    {
+      "type": "h2",
+      "content": "Sub",
+      "path": "doc.md/root[0].html[1].body[6]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "More text.",
+      "path": "doc.md/root[0].html[1].body[8]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Quote line",
+      "path": "doc.md/root[0].html[1].body[10].blockquote[1]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/merge/none": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/merge/renameTag": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/merge/upperContent": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE HTML FILE.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/merge/rawToElement": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/merge/rawToText": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/merge/addProperties": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "liveHtml/split/none": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/split/renameTag": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/split/upperContent": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE HTML FILE.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/split/rawToElement": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/split/rawToText": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/split/addProperties": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "liveHtml/both/none": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/both/renameTag": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/both/upperContent": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE HTML FILE.",
+      "path": "root[3]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE HTML FILE.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/both/rawToElement": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/both/rawToText": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {}
+    }
+  ],
+  "liveHtml/both/addProperties": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "root[3]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "liveHtml/basePath": [
+    {
+      "type": "title",
+      "content": "Live HTML Fixture",
+      "path": "doc.md/root[1]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live html file.",
+      "path": "doc.md/root[3]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/merge/none": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/merge/renameTag": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/merge/upperContent": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE MARKDOWN FILE.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/merge/rawToElement": [
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/merge/rawToText": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/merge/addProperties": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "liveMarkdown/split/none": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/split/renameTag": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/split/upperContent": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE MARKDOWN FILE.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/split/rawToElement": [
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/split/rawToText": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/split/addProperties": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "liveMarkdown/both/none": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/both/renameTag": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/both/upperContent": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE MARKDOWN FILE.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "FIRST PARAGRAPH FROM A LIVE MARKDOWN FILE.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/both/rawToElement": [
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "Converted",
+      "path": "root[0].html[1].body[0].div[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/both/rawToText": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ],
+  "liveMarkdown/both/addProperties": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "root[0].html[1].body[2]",
+      "properties": {
+        "section": "docs"
+      }
+    }
+  ],
+  "liveMarkdown/basePath": [
+    {
+      "type": "h1",
+      "content": "Live Fixture",
+      "path": "doc.md/root[0].html[1].body[0]",
+      "properties": {}
+    },
+    {
+      "type": "p",
+      "content": "First paragraph from a live markdown file.",
+      "path": "doc.md/root[0].html[1].body[2]",
+      "properties": {}
+    }
+  ]
+}
