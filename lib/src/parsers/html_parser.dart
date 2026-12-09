@@ -4,6 +4,13 @@ import '../api/populate_options.dart';
 import '../models/parsed_document.dart';
 import '../runtime/searchlight_population.dart';
 
+/// Parses an HTML document into a [ParsedDocument].
+///
+/// The [ParsedDocument.title] is the `<title>` text with whitespace
+/// collapsed, or null when it is missing or empty. Blocks come from the
+/// whole document, so the `<title>` text is also a block tagged `title`.
+/// Paths start at `root[0].html[...]`, or `root[1].html[...]` after a
+/// doctype. Whitespace-only [source] returns a document with no blocks.
 Future<ParsedDocument> parseHtmlString(
   String source, {
   PopulateOptions options = const PopulateOptions(),

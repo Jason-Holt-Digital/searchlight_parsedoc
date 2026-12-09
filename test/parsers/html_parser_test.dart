@@ -2,8 +2,10 @@ import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('parseHtmlString prefers the document title and preserves block paths', () async {
-    final doc = await parseHtmlString('''
+  test(
+    'parseHtmlString prefers the document title and preserves block paths',
+    () async {
+      final doc = await parseHtmlString('''
 <!doctype html>
 <html>
   <head><title>Fire Ledger</title></head>
@@ -14,9 +16,10 @@ void main() {
 </html>
 ''');
 
-    expect(doc.format, ParsedFormat.html);
-    expect(doc.title, 'Fire Ledger');
-    expect(doc.blocks.first.path, isNotEmpty);
-    expect(doc.plainText, contains('First note.'));
-  });
+      expect(doc.format, ParsedFormat.html);
+      expect(doc.title, 'Fire Ledger');
+      expect(doc.blocks.first.path, isNotEmpty);
+      expect(doc.plainText, contains('First note.'));
+    },
+  );
 }

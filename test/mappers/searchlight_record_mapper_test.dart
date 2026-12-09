@@ -28,31 +28,34 @@ void main() {
     expect(record['format'], 'markdown');
   });
 
-  test('block mapper emits one record per parsed block with structural fields', () {
-    const doc = ParsedDocument(
-      format: ParsedFormat.html,
-      sourcePath: 'docs/page.html',
-      blocks: [
-        ParsedBlock(tag: 'p', text: 'Hello', path: 'root.body[0]'),
-        ParsedBlock(
-          tag: 'li',
-          text: 'World',
-          path: 'root.body[1]',
-          attributes: {'class': 'entry'},
-        ),
-      ],
-    );
+  test(
+    'block mapper emits one record per parsed block with structural fields',
+    () {
+      const doc = ParsedDocument(
+        format: ParsedFormat.html,
+        sourcePath: 'docs/page.html',
+        blocks: [
+          ParsedBlock(tag: 'p', text: 'Hello', path: 'root.body[0]'),
+          ParsedBlock(
+            tag: 'li',
+            text: 'World',
+            path: 'root.body[1]',
+            attributes: {'class': 'entry'},
+          ),
+        ],
+      );
 
-    final records = SearchlightBlockRecordMapper().map(
-      documentId: 'page',
-      document: doc,
-    );
+      final records = SearchlightBlockRecordMapper().map(
+        documentId: 'page',
+        document: doc,
+      );
 
-    expect(records, hasLength(2));
-    expect(records.first['id'], 'page#0');
-    expect(records.first['documentId'], 'page');
-    expect(records.first['tag'], 'p');
-    expect(records.first['path'], 'root.body[0]');
-    expect(records.last['attributes'], {'class': 'entry'});
-  });
+      expect(records, hasLength(2));
+      expect(records.first['id'], 'page#0');
+      expect(records.first['documentId'], 'page');
+      expect(records.first['tag'], 'p');
+      expect(records.first['path'], 'root.body[0]');
+      expect(records.last['attributes'], {'class': 'entry'});
+    },
+  );
 }

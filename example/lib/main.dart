@@ -1,6 +1,6 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:searchlight_parsedoc_example/src/folder_source_loader.dart';
 import 'package:searchlight_parsedoc_example/src/loaded_validation_source.dart';
@@ -32,6 +32,10 @@ class ParsedocValidationApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F5B3A)),
         useMaterial3: true,
       ),
+      // flutter_markdown_plus still reads its theme and localizations from
+      // package:flutter/material.dart.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       home: ParsedocValidationScreen(
         folderSourceLoader: folderSourceLoader ?? createFolderSourceLoader(),
         supportsDesktopFolderSource:
@@ -142,7 +146,9 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
         _source = nextSource;
         _loading = false;
         _results = _searchIndexService.browseAll(nextSource);
-        _selectedRecord = nextSource.records.isEmpty ? null : nextSource.records.first;
+        _selectedRecord = nextSource.records.isEmpty
+            ? null
+            : nextSource.records.first;
       });
     } on Object catch (error) {
       if (!mounted) {
@@ -218,9 +224,7 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
               const SizedBox(height: 16),
               Text(
                 _error!,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.error,
-                ),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ],
             const SizedBox(height: 16),
@@ -236,7 +240,8 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
                           )
                         : ListView.separated(
                             itemCount: _results.length,
-                            separatorBuilder: (_, _) => const Divider(height: 1),
+                            separatorBuilder: (_, _) =>
+                                const Divider(height: 1),
                             itemBuilder: (context, index) {
                               final item = _results[index];
                               return _SearchResultTile(
@@ -255,7 +260,9 @@ class _ParsedocValidationScreenState extends State<ParsedocValidationScreen> {
                   Expanded(
                     child: _selectedRecord == null
                         ? const Center(
-                            child: Text('Select a result to inspect parsed output.'),
+                            child: Text(
+                              'Select a result to inspect parsed output.',
+                            ),
                           )
                         : _SelectedRecordPanel(record: _selectedRecord!),
                   ),
@@ -312,42 +319,39 @@ class _SelectedRecordPanel extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-            Text(
-              'Selected document',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              record.title,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(record.content),
-            const SizedBox(height: 12),
-            Text(
-              record.parsedPath,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              record.sourcePath ?? '',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 20),
-            Text(
-              record.format == 'markdown'
-                  ? 'Rendered Markdown Preview'
-                  : 'Source Preview',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            if (record.format == 'markdown')
-              MarkdownBody(
-                data: record.displayBody,
-                selectable: true,
-              )
-            else
-              SelectableText(record.displayBody),
+              Text(
+                'Selected document',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                record.title,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 8),
+              Text(record.content),
+              const SizedBox(height: 12),
+              Text(
+                record.parsedPath,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                record.sourcePath ?? '',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 20),
+              Text(
+                record.format == 'markdown'
+                    ? 'Rendered Markdown Preview'
+                    : 'Source Preview',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 12),
+              if (record.format == 'markdown')
+                MarkdownBody(data: record.displayBody, selectable: true)
+              else
+                SelectableText(record.displayBody),
             ],
           ),
         ),

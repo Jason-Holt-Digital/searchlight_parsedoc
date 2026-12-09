@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:searchlight/searchlight.dart';
 import 'package:searchlight_parsedoc_example/main.dart';
@@ -104,7 +104,8 @@ final class _FakeFolderSourceLoader implements FolderSourceLoader {
           content: 'Ember Lance',
           displayBody: '# Ember Lance\n\nA focused lance of heat.',
           pathLabel: 'spells/ember-lance.md',
-          parsedPath: '/tmp/parsedoc-folder/spells/ember-lance.md/root[0].h1[0]',
+          parsedPath:
+              '/tmp/parsedoc-folder/spells/ember-lance.md/root[0].h1[0]',
           group: 'spells',
           type: 'h1',
           format: 'markdown',

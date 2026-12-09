@@ -2,9 +2,12 @@ import 'dart:io';
 
 import '../searchlight_parsedoc_base.dart';
 
+/// Thrown by [parseLocalFile] when a path has no supported extension.
 class UnsupportedParsedocFileTypeError extends Error {
+  /// Creates an error for [path].
   UnsupportedParsedocFileTypeError(this.path);
 
+  /// The path that was passed to [parseLocalFile].
   final String path;
 
   @override
@@ -13,6 +16,12 @@ class UnsupportedParsedocFileTypeError extends Error {
   }
 }
 
+/// Reads the file at [path] and parses it by its extension.
+///
+/// The extension is matched case-insensitively: `.md` and `.markdown` go to
+/// [parseMarkdownFile], `.html` and `.htm` to [parseHtmlFile]. Throws an
+/// [UnsupportedParsedocFileTypeError] for any other extension, and a
+/// [FileSystemException] when the file cannot be read.
 Future<ParsedDocument> parseLocalFile(
   String path, {
   PopulateOptions options = const PopulateOptions(),
@@ -26,6 +35,11 @@ Future<ParsedDocument> parseLocalFile(
   };
 }
 
+/// Reads the file at [path] as UTF-8 and parses it with
+/// [parseMarkdownString].
+///
+/// The result's [ParsedDocument.sourcePath] is [path]. Throws a
+/// [FileSystemException] when the file cannot be read.
 Future<ParsedDocument> parseMarkdownFile(
   String path, {
   PopulateOptions options = const PopulateOptions(),
@@ -40,6 +54,10 @@ Future<ParsedDocument> parseMarkdownFile(
   );
 }
 
+/// Reads the file at [path] as UTF-8 and parses it with [parseHtmlString].
+///
+/// The result's [ParsedDocument.sourcePath] is [path]. Throws a
+/// [FileSystemException] when the file cannot be read.
 Future<ParsedDocument> parseHtmlFile(
   String path, {
   PopulateOptions options = const PopulateOptions(),

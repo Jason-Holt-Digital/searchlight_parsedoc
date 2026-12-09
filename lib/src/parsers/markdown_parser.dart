@@ -5,6 +5,18 @@ import '../api/populate_options.dart';
 import '../models/parsed_document.dart';
 import '../runtime/searchlight_population.dart';
 
+/// Parses Markdown into a [ParsedDocument].
+///
+/// The Markdown is rendered to HTML and parsed as a fragment, so paths
+/// start at `root[...]`. The [ParsedDocument.title] is the text of the
+/// first `h1` block, or null. Whitespace-only [source] returns a document
+/// with no blocks.
+///
+/// ```dart
+/// final doc = await parseMarkdownString('# Ember\n\nA lance of heat.');
+/// print(doc.title); // Ember
+/// print(doc.bodyText); // A lance of heat.
+/// ```
 Future<ParsedDocument> parseMarkdownString(
   String source, {
   PopulateOptions options = const PopulateOptions(),
