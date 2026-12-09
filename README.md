@@ -21,7 +21,8 @@ parsers to build a `ParsedDocument` and map it into your own schema.
 **Platform support:** `package:searchlight_parsedoc/searchlight_parsedoc.dart`
 works on every Dart platform, including the web. The file helpers
 (`populateFromGlob`, `parseLocalFile`, `parseMarkdownFile`, `parseHtmlFile`)
-need `dart:io` and live in `package:searchlight_parsedoc/io.dart`.
+and `UnsupportedParsedocFileTypeError` need `dart:io` and live in
+`package:searchlight_parsedoc/io.dart`.
 
 ## Installation
 
@@ -305,6 +306,8 @@ and return `Future<ParsedDocument>`.
   HTML document, extracts blocks, and sets `title` to the normalized `<title>`
   text (or `null`). Empty or whitespace-only input returns an empty
   `ParsedDocument`.
+The file parsers below are in `package:searchlight_parsedoc/io.dart`.
+
 - **`parseMarkdownFile(String path, {ParseOptions options})`** and
   **`parseHtmlFile(String path, {ParseOptions options})`:** read the file from
   disk and populate `ParsedDocument.sourcePath` with `path`.
