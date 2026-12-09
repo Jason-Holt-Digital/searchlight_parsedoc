@@ -32,6 +32,10 @@ class ParsedocValidationApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F5B3A)),
         useMaterial3: true,
       ),
+      // flutter_markdown_plus still reads its theme and localizations from
+      // package:flutter/material.dart.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       home: ParsedocValidationScreen(
         folderSourceLoader: folderSourceLoader ?? createFolderSourceLoader(),
         supportsDesktopFolderSource:
