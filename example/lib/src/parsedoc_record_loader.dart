@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:searchlight/searchlight.dart';
+import 'package:searchlight_parsedoc/io.dart';
 import 'package:searchlight_parsedoc/searchlight_parsedoc.dart';
 import 'package:searchlight_parsedoc_example/src/parsedoc_record.dart';
 
