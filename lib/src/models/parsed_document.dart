@@ -1,26 +1,23 @@
-enum ParsedFormat {
-  markdown,
-  html,
-}
+enum ParsedFormat { markdown, html }
 
 class ParsedBlock {
   const ParsedBlock({
     required this.tag,
     required this.text,
     required this.path,
-    this.attributes = const <String, String>{},
+    this.attributes = const <String, Object?>{},
   });
 
   final String tag;
   final String text;
   final String path;
-  final Map<String, String> attributes;
+  final Map<String, Object?> attributes;
 
   ParsedBlock copyWith({
     String? tag,
     String? text,
     String? path,
-    Map<String, String>? attributes,
+    Map<String, Object?>? attributes,
   }) {
     return ParsedBlock(
       tag: tag ?? this.tag,
@@ -68,7 +65,9 @@ class ParsedDocument {
     }
 
     final normalizedTitle = title?.trim();
-    if (segments.isEmpty && normalizedTitle != null && normalizedTitle.isNotEmpty) {
+    if (segments.isEmpty &&
+        normalizedTitle != null &&
+        normalizedTitle.isNotEmpty) {
       return normalizedTitle;
     }
 

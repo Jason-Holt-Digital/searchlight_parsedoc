@@ -15,7 +15,7 @@ class UnsupportedParsedocFileTypeError extends Error {
 
 Future<ParsedDocument> parseLocalFile(
   String path, {
-  ParseOptions options = const ParseOptions(),
+  PopulateOptions options = const PopulateOptions(),
 }) async {
   final extension = _normalizedExtension(path);
 
@@ -28,7 +28,7 @@ Future<ParsedDocument> parseLocalFile(
 
 Future<ParsedDocument> parseMarkdownFile(
   String path, {
-  ParseOptions options = const ParseOptions(),
+  PopulateOptions options = const PopulateOptions(),
 }) async {
   final source = await File(path).readAsString();
   final document = await parseMarkdownString(source, options: options);
@@ -42,7 +42,7 @@ Future<ParsedDocument> parseMarkdownFile(
 
 Future<ParsedDocument> parseHtmlFile(
   String path, {
-  ParseOptions options = const ParseOptions(),
+  PopulateOptions options = const PopulateOptions(),
 }) async {
   final source = await File(path).readAsString();
   final document = await parseHtmlString(source, options: options);

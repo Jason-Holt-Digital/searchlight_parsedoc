@@ -10,7 +10,6 @@ void main() {
     Directory? tempDir;
 
     tearDown(() async {
-      await db?.dispose();
       db = null;
 
       if (tempDir != null && tempDir!.existsSync()) {

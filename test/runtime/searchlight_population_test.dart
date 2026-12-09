@@ -7,7 +7,6 @@ void main() {
     Searchlight? db;
 
     tearDown(() async {
-      await db?.dispose();
       db = null;
     });
 
