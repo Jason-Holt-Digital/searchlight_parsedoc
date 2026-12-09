@@ -42,7 +42,7 @@ void main() {
       expect(db!.getById(ids.single)?.getString('content'), 'First Second');
 
       final result = db!.search(
-        term: 'Second',
+        query: Query.parse('Second'),
         properties: const ['content'],
       );
 

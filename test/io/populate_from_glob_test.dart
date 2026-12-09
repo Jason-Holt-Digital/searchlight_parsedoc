@@ -37,11 +37,11 @@ void main() {
       await populateFromGlob(db!, '${tempDir!.path}/*');
 
       final htmlResult = db!.search(
-        term: 'First',
+        query: Query.parse('First'),
         properties: const ['content'],
       );
       final markdownResult = db!.search(
-        term: 'Second',
+        query: Query.parse('Second'),
         properties: const ['content'],
       );
 

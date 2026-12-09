@@ -1,65 +1,50 @@
 # searchlight_parsedoc example
 
-This Flutter example validates the public helper flow in
-`searchlight_parsedoc`.
+A Flutter desktop app that picks a folder of `.md` and `.html` files, indexes
+them into a `Searchlight` database with `defaultHtmlSchema` and `populate`,
+inspects extracted records with `parseFile`, and searches them with
+`Query.parse`.
 
-Dependency split:
-
-- published [`searchlight`](https://pub.dev/packages/searchlight) from pub.dev
-- local `searchlight_parsedoc` from `path: ..`
-
-## What it proves
-
-- the app depends on published `searchlight` from pub.dev
-- ingestion happens through local `searchlight_parsedoc` from a path dependency
-- indexing and querying happen through Searchlight
-- package users can find the core engine repo at
-  <https://github.com/kingdomseed/searchlight>
-- a user can point the app at a folder of `.md` and `.html` files
-- the app uses `populate(...)` to build the Searchlight database
-- the app uses `parseFile(...)` to derive the records shown in the UI
-- load issues collected during scanning are surfaced in the UI
+- Scans the chosen folder recursively for `.md` and `.html` files (other file
+  types are skipped).
+- Uses `populate` with `PopulateOptions(basePath: '$filePath/')` to insert
+  records into a `Searchlight` database built from `defaultHtmlSchema`.
+- Uses `parseFile` to display each extracted record's tag `type`, normalized
+  `content`, and DOM `path` alongside a rendered Markdown or raw HTML source
+  preview.
+- Collects and counts per-file load errors above the results list instead of
+  aborting the scan.
 
 ## Run
 
-Folder-based validation is a desktop flow. The checked-in app in this repo is
-configured for macOS, and the code path also supports Windows and Linux.
-
-From the package root:
+Desktop folder selection is supported on macOS, Windows, and Linux. This repo
+checks in a macOS runner; from the `example/` directory:
 
 ```bash
-cd example
 flutter pub get
 flutter run -d macos
 ```
 
-Run a desktop target. The example below uses macOS because that is the target
-configured in this repo.
-
 ## Use
 
-1. Click `Choose Folder`.
-2. Select a folder containing `.md` or `.html` files.
-3. Wait for indexing to finish.
-4. With an empty query, review the alphabetical browse-all list.
-5. Search for a term from an extracted heading or paragraph record.
-6. Select a result to inspect:
-   - derived display title
-   - extracted content
-   - parsed record path
-   - source path
-   - markdown render or raw source preview
-7. Check the issue count shown above the results list. That count covers load
-   failures collected during scanning.
+1. Click **Choose Folder** and select a directory containing `.md` or `.html`
+   files.
+2. Wait for indexing to finish. With an empty search box, results show every
+   extracted record sorted alphabetically by derived title.
+3. Type a query to search across `type`, `content`, and `path`.
+4. Click a result to inspect its title, extracted `content`, parsed `path`,
+   source file path, and Markdown or raw source preview.
+5. Check the `Issues:` count above the results list to see how many files
+   failed to load during scanning.
 
-## Why this example matters
+## Test
 
-The example is not using copied extraction logic. Its folder loader reads live
-files, uses `populate(...)` to insert Parsedoc records into a real Searchlight
-database, and uses `parseFile(...)` to derive the displayed record details from
-the same public helper surface.
+```bash
+flutter analyze
+flutter test
+```
 
-For consumers, the package pair is:
-
-- `searchlight`: <https://pub.dev/packages/searchlight>
-- `searchlight_parsedoc`: <https://pub.dev/packages/searchlight_parsedoc>
+- `test/parsedoc_record_loader_test.dart` verifies loading a Markdown file
+  through `parseFile` and `populate` into a `Searchlight` database.
+- `test/widget_test.dart` verifies folder selection, querying, issue counts,
+  and the detail preview panel.
