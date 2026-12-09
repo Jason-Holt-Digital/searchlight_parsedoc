@@ -42,6 +42,7 @@ String? findFirstBlockText(List<ParsedBlock> blocks, {required String tag}) {
 String normalizeWhitespace(String value) =>
     value.replaceAll(RegExp(r'\s+'), ' ').trim();
 
+/// The implementation of `parseFile`.
 Future<List<DefaultSchemaElement>> parseParsedocData(
   Object data,
   String fileType, {
@@ -74,6 +75,7 @@ Future<List<DefaultSchemaElement>> parseParsedocData(
   ];
 }
 
+/// The implementation of `populate`.
 Future<List<String>> populateSearchlight(
   Searchlight db,
   Object data,

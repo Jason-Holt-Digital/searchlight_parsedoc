@@ -7,7 +7,21 @@ import 'package:searchlight/searchlight.dart';
 import '../api/populate.dart';
 import '../api/populate_options.dart';
 
-/// Populates [db] from every `.html` and `.md` file matching [pattern].
+/// Populates [db] from every file matching the `package:glob` [pattern].
+///
+/// Each file is read and passed to [populate], with its `fileType` taken
+/// from the extension (case-insensitive). Files are read and inserted
+/// concurrently, so insertion order across files is not fixed.
+/// [PopulateOptions.basePath] is replaced with `'<file path>/'` for each
+/// file; the other [options] apply as given.
+///
+/// Throws an [ArgumentError] when a matching file's extension is not
+/// `.html` or `.md` (`.htm` and `.markdown` included), and a
+/// [FileSystemException] when the pattern matches a directory.
+///
+/// ```dart
+/// await populateFromGlob(db, 'content/**.{md,html}');
+/// ```
 Future<void> populateFromGlob(
   Searchlight db,
   String pattern, {
